@@ -140,7 +140,7 @@ High-level system design, data flows, API map, and workflow pipelines derived fr
 ```mermaid
 graph TB
     subgraph Client["Client Layer"]
-        user["User / Operator"]
+        user["User"]
         api_client["API / CLI Client"]
     end
 
@@ -156,7 +156,7 @@ graph TB
         datasets["Datasets · JSON · CSV"]
     end
 
-    subgraph Charts["Metrics & Dashboard Charts"]
+    subgraph Charts["marco — Metrics & Views"]
         risk_trajectory["Risk trajectory chart"]
         attack_stats["Attack detection stats"]
         eval_metrics["Evaluation metrics"]
@@ -166,7 +166,6 @@ graph TB
     user --> api_client
     api_client --> __init__
     __init__ --> evaluation --> main --> schemas --> pipeline
-    pipeline --> risk_trajectory
     risk_trajectory --> user
 ```
 
@@ -174,7 +173,7 @@ graph TB
 
 ```mermaid
 flowchart LR
-    U["User / Event"] --> IN["Untrusted Input"]
+    U["User / Event"] --> IN["Input Data"]
 
     subgraph Pipeline["Processing Pipeline"]
         p0["  Init  "]
@@ -188,7 +187,7 @@ flowchart LR
         p3 --> p4
     end
 
-    subgraph Metrics["Metrics & Chart Feeds"]
+    subgraph Metrics["marco — Views & Metrics"]
         risk_trajectory["Risk trajectory chart"]
         attack_stats["Attack detection stats"]
         eval_metrics["Evaluation metrics"]
@@ -196,7 +195,7 @@ flowchart LR
     end
 
     IN --> p0
-    p4 --> OUT["Authorized Output"]
+    p4 --> OUT["Output"]
     OUT --> U
     p4 --> risk_trajectory
     risk_trajectory --> U
@@ -206,7 +205,7 @@ flowchart LR
 
 ```mermaid
 graph LR
-    subgraph App["app Components"]
+    subgraph App["marco Components"]
         __init__["__init__<br/>  Init  "]
         evaluation["evaluation<br/>Evaluation"]
         main["main<br/>Main"]
